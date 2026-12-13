@@ -14,8 +14,8 @@ import type {
 } from './types';
 
 function isConfigured() {
-  const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
-  return Boolean(projectId && projectId !== 'placeholder');
+  const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || '97k8uax8';
+  return Boolean(projectId);
 }
 
 function slugOf(project: ProjectRecord) {

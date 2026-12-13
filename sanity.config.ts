@@ -3,7 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { schemaTypes } from './src/sanity/schemaTypes';
 import { structure } from './src/sanity/structure';
 
-const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'placeholder';
+const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || '97k8uax8';
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 
 export default defineConfig({
