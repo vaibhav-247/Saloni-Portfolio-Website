@@ -90,6 +90,73 @@ function initPointerTrail() {
   window.addEventListener('pagehide', () => cancelAnimationFrame(frame));
 }
 
+function animationDuration(animation: Animation) {
+  const value = animation.effect?.getComputedTiming().duration;
+  return typeof value === 'number' && value > 0 ? value : 38_000;
+}
+
+function wrapTime(time: number, duration: number) {
+  const remainder = time % duration;
+  return remainder < 0 ? remainder + duration : remainder;
+}
+
+function initProjectReel() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((reel) => {
+    const track = reel.querySelector<HTMLElement>('.project-reel__track');
+    if (!track) return;
+
+    let pointerId = -1;
+    let startX = 0;
+    let startTime = 0;
+    let moved = false;
+    let animation: Animation | null = null;
+
+    const finish = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = -1;
+      animation?.play();
+      animation = null;
+      window.removeEventListener('pointermove', drag);
+      window.removeEventListener('pointerup', finish);
+      window.removeEventListener('pointercancel', finish);
+      if (!moved) return;
+      const blockClick = (click: Event) => {
+        click.preventDefault();
+        click.stopPropagation();
+        reel.removeEventListener('click', blockClick, true);
+      };
+      reel.addEventListener('click', blockClick, true);
+      window.setTimeout(() => reel.removeEventListener('click', blockClick, true), 400);
+    };
+
+    const drag = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId || !animation) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 8) moved = true;
+      const distance = track.getBoundingClientRect().width / 2;
+      if (!distance) return;
+      const duration = animationDuration(animation);
+      animation.currentTime = wrapTime(startTime - (dx / distance) * duration, duration);
+    };
+
+    reel.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' || pointerId !== -1) return;
+      animation = track.getAnimations()[0] ?? null;
+      if (!animation) return;
+      animation.pause();
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startTime = Number(animation.currentTime) || 0;
+      moved = false;
+      window.addEventListener('pointermove', drag);
+      window.addEventListener('pointerup', finish);
+      window.addEventListener('pointercancel', finish);
+    });
+  });
+}
+
 function initCursor() {
   const cursor = document.querySelector<HTMLElement>('.cursor-follower');
   if (!cursor || window.matchMedia('(pointer: coarse)').matches) return;
@@ -333,6 +400,7 @@ function initContactForm() {
 
 document.documentElement.classList.add('js');
 initReveal();
+initProjectReel();
 initPointerTrail();
 initCursor();
 initMagnetic();

@@ -691,6 +691,7 @@ img {
 
 .project-reel {
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .project-reel__track {
@@ -700,9 +701,11 @@ img {
   animation: project-reel 38s linear infinite;
 }
 
-.project-reel:hover .project-reel__track,
-.project-reel:focus-within .project-reel__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .project-reel:hover .project-reel__track,
+  .project-reel:focus-within .project-reel__track {
+    animation-play-state: paused;
+  }
 }
 
 .project-reel__card {
