@@ -60,6 +60,11 @@ function resumeUrl(settings: SiteSettings) {
   return settings.resumePdf.asset?.url || '';
 }
 
+function experienceList(settings: SiteSettings) {
+  const items = (settings.experienceHighlights || []).filter((item) => item?.role || item?.company || item?.period);
+  return items.length ? items : fallbackSettings.experienceHighlights;
+}
+
 function toSiteView(settings: SiteSettings): SiteView {
   return {
     designerName: settings.designerName || fallbackSettings.designerName,
@@ -69,9 +74,7 @@ function toSiteView(settings: SiteSettings): SiteView {
     profilePhotoUrl: imageUrl(settings.profilePhoto || fallbackSettings.profilePhoto, 1200),
     shortBio: settings.shortBio || fallbackSettings.shortBio,
     detailedAboutHtml: renderPortableText(settings.detailedAbout || fallbackSettings.detailedAbout),
-    experienceHighlights: settings.experienceHighlights?.length
-      ? settings.experienceHighlights
-      : fallbackSettings.experienceHighlights,
+    experienceHighlights: experienceList(settings),
     toolsAndSkills: settings.toolsAndSkills?.length ? settings.toolsAndSkills : fallbackSettings.toolsAndSkills,
     resumeUrl: resumeUrl(settings) || resumeUrl(fallbackSettings),
     contactEmail: settings.contactEmail || fallbackSettings.contactEmail,

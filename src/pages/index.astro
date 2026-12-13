@@ -19,12 +19,14 @@ const shots = lead ? (lead.gallery.length ? lead.gallery.map((item) => item.src)
 while (shots.length > 0 && shots.length < 3) shots.push(shots[0]);
 const reel = featured.length ? [...featured, ...featured] : [];
 const experience = settings.experienceHighlights.flatMap((item) => {
-  const years = (item.period.match(/\d{4}/g) || []).map(Number);
-  const ongoing = /present|now/i.test(item.period);
+  const period = item.period || '';
+  if (!period) return [item];
+  const years = (period.match(/\d{4}/g) || []).map(Number);
+  const ongoing = /present|now/i.test(period);
   const end = ongoing ? nowYear : Math.max(...years, 0);
   if (end < 2023) return [];
   const start = Math.max(2023, years.length ? Math.min(...years) : 2023);
-  return [{ ...item, period: ongoing ? `${start} — Present` : item.period }];
+  return [{ ...item, period: ongoing ? `${start} — Present` : period }];
 });
 ---
 
