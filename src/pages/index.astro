@@ -10,7 +10,7 @@ const skills = settings.toolsAndSkills;
 const practiceYears = settings.experienceHighlights.flatMap((item) =>
   (item.period.match(/\d{4}/g) || []).map(Number),
 );
-const startYear = practiceYears.length ? Math.min(...practiceYears) : 2017;
+const startYear = practiceYears.length ? Math.min(...practiceYears) : 2023;
 const nowYear = new Date().getFullYear();
 const studioDays = Math.max(1, Math.round((Date.now() - new Date(startYear, 0, 1).getTime()) / 86_400_000));
 const studioDaysLabel = new Intl.NumberFormat('en-US').format(studioDays);
