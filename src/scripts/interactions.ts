@@ -26,6 +26,70 @@ function initReveal() {
   });
 }
 
+function initPointerTrail() {
+  const canvas = document.querySelector<HTMLCanvasElement>('.pointer-trail');
+  if (!canvas || window.matchMedia('(pointer: coarse)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const points: { x: number; y: number; age: number }[] = [];
+  const pointer = { x: -100, y: -100 };
+  const draw = { x: -100, y: -100 };
+  let seen = false;
+  let frame = 0;
+
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  window.addEventListener('mousemove', (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    if (!seen) {
+      draw.x = pointer.x;
+      draw.y = pointer.y;
+      seen = true;
+    }
+  });
+
+  const tick = () => {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (seen) {
+      draw.x += (pointer.x - draw.x) * 0.5;
+      draw.y += (pointer.y - draw.y) * 0.5;
+      points.push({ x: draw.x, y: draw.y, age: 0 });
+    }
+    for (const point of points) point.age += 1;
+    while (points.length && points[0].age >= 40) points.shift();
+
+    if (points.length > 2) {
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.lineWidth = 2.5;
+      for (let index = 1; index < points.length - 1; index += 1) {
+        const previous = points[index - 1];
+        const current = points[index];
+        const next = points[index + 1];
+        context.beginPath();
+        context.moveTo((previous.x + current.x) / 2, (previous.y + current.y) / 2);
+        context.quadraticCurveTo(current.x, current.y, (current.x + next.x) / 2, (current.y + next.y) / 2);
+        const hue = (Date.now() / 3 + index * 3) % 360;
+        const alpha = Math.max(0, 1 - current.age / 40);
+        context.strokeStyle = `hsla(${hue}, 100%, 65%, ${alpha})`;
+        context.stroke();
+      }
+    }
+    frame = requestAnimationFrame(tick);
+  };
+  tick();
+
+  window.addEventListener('pagehide', () => cancelAnimationFrame(frame));
+}
+
 function initCursor() {
   const cursor = document.querySelector<HTMLElement>('.cursor-follower');
   if (!cursor || window.matchMedia('(pointer: coarse)').matches) return;
@@ -269,6 +333,7 @@ function initContactForm() {
 
 document.documentElement.classList.add('js');
 initReveal();
+initPointerTrail();
 initCursor();
 initMagnetic();
 initTilt();
