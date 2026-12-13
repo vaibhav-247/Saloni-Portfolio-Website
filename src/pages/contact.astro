@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getServices, getSiteSettings } from '../lib/content';
+
+const settings = await getSiteSettings();
+const services = await getServices();
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
+---
+
+<BaseLayout title="Contact" description={`Contact ${settings.designerName} for graphic design commissions.`} settings={settings}>
+  <section class="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:px-8">
+    <div>
+      <p class="reveal text-sm uppercase tracking-[0.18em] text-accent">Contact</p>
+      <h1 class="reveal font-display mt-3 text-5xl">Let's talk</h1>
+      <p class="reveal mt-4 max-w-md leading-7 text-muted">
+        Share a little about the project, the timeline, and what you need designed. I usually reply within two working days.
+      </p>
+
+      <div class="reveal mt-8 rounded-[22px] border border-white/8 bg-elevated p-5">
+        <p class="text-sm text-muted">Email</p>
+        <p class="mt-2 text-lg">{settings.contactEmail}</p>
+        <button type="button" class="btn btn-ghost mt-4" data-copy-email={settings.contactEmail} data-magnetic>
+          Copy Email
+        </button>
+      </div>
+
+      <div class="reveal mt-4 rounded-[22px] border border-white/8 bg-elevated p-5">
+        <p class="text-sm text-muted">Location</p>
+        <p class="mt-2">{settings.location}</p>
+      </div>
+
+      <div class="reveal mt-4 flex flex-wrap gap-3">
+        {
+          settings.socialLinks.map((link) => (
+            <a href={link.url} target="_blank" rel="noreferrer" class="rounded-full border border-white/8 px-4 py-2 text-sm text-muted hover:text-accent">
+              {link.platform}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <form
+      class="reveal rounded-[28px] border border-white/8 bg-elevated p-6 md:p-8"
+      data-contact-form
+      data-access-key={accessKey}
+      data-email={settings.contactEmail}
+    >
+      <div class="grid gap-4">
+        <label class="grid gap-2 text-sm text-muted">
+          Name
+          <input class="field" type="text" name="name" required autocomplete="name" />
+        </label>
+        <label class="grid gap-2 text-sm text-muted">
+          Email
+          <input class="field" type="email" name="email" required autocomplete="email" />
+        </label>
+        <label class="grid gap-2 text-sm text-muted">
+          Service Needed
+          <select class="field" name="service" required>
+            <option value="">Select a service</option>
+            {services.map((service) => <option value={service.title}>{service.title}</option>)}
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label class="grid gap-2 text-sm text-muted">
+          Message
+          <textarea class="field min-h-36" name="message" required></textarea>
+        </label>
+        <input class="hidden" type="text" name="company" tabindex="-1" autocomplete="off" />
+        <button type="submit" class="btn btn-primary" data-magnetic>Send inquiry</button>
+      </div>
+    </form>
+  </section>
+</BaseLayout>

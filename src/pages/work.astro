@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { categories, getProjects, getSiteSettings } from '../lib/content';
+
+const settings = await getSiteSettings();
+const projects = await getProjects();
+---
+
+<BaseLayout title="Work" description="Selected graphic design projects by Saloni Muttha." settings={settings}>
+  <section class="mx-auto max-w-7xl px-5 py-16 md:px-8">
+    <p class="reveal text-sm uppercase tracking-[0.18em] text-accent">Portfolio</p>
+    <h1 class="reveal font-display mt-3 text-5xl md:text-6xl">Work</h1>
+    <p class="reveal mt-4 max-w-2xl text-muted">
+      Brand identities, packaging, editorial pieces, campaigns, and digital systems.
+    </p>
+
+    <div class="reveal mt-8 flex flex-wrap gap-2" data-filter-bar>
+      {
+        categories.map((category, index) => (
+          <button type="button" class:list={['filter-tab', index === 0 && 'is-active']} data-filter={category}>
+            {category}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>

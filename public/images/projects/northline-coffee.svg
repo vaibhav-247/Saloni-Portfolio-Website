@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" fill="none">
+
+    <rect width="1200" height="1500" fill="#C45C32"/>
+    <rect x="250" y="220" width="700" height="1040" rx="28" fill="#F3E6D4"/>
+    <rect x="250" y="220" width="700" height="180" fill="#2A211C"/>
+    <rect x="250" y="980" width="700" height="80" fill="#E0B15A"/>
+    <text x="300" y="330" fill="#F3E6D4" font-family="Arial, sans-serif" font-size="42" letter-spacing="8">NORTHLINE</text>
+    <text x="310" y="620" fill="#2A211C" font-family="Georgia, serif" font-size="78">Ethiopia</text>
+    <text x="310" y="700" fill="#C45C32" font-family="Arial, sans-serif" font-size="32" letter-spacing="4">YIRGACHEFFE</text>
+    <text x="310" y="1160" fill="#2A211C" font-family="Arial, sans-serif" font-size="28">SINGLE ORIGIN · 250G</text>
+  
+</svg>

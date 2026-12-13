@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" fill="none">
+
+    <rect width="1600" height="1100" fill="#2A211C"/>
+    <rect x="140" y="180" width="380" height="740" rx="20" fill="#C45C32"/>
+    <rect x="610" y="180" width="380" height="740" rx="20" fill="#E0B15A"/>
+    <rect x="1080" y="180" width="380" height="740" rx="20" fill="#F3E6D4"/>
+    <text x="180" y="280" fill="#F3E6D4" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">NORTHLINE</text>
+    <text x="650" y="280" fill="#2A211C" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">NORTHLINE</text>
+    <text x="1120" y="280" fill="#2A211C" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">NORTHLINE</text>
+  
+</svg>

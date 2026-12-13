@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" fill="none">
+
+    <rect width="1200" height="1500" fill="#1C2A22"/>
+    <circle cx="860" cy="280" r="220" fill="#C6A15B" opacity="0.85"/>
+    <path d="M180 980 C280 620, 520 540, 620 860 C700 520, 980 640, 900 1040 C760 1180, 320 1220, 180 980Z" fill="#E7D7B1"/>
+    <path d="M430 760 C470 640, 560 620, 590 760" stroke="#1C2A22" stroke-width="10"/>
+    <text x="90" y="180" fill="#E7D7B1" font-family="Georgia, serif" font-size="42" letter-spacing="10">AETHER</text>
+    <text x="90" y="250" fill="#C6A15B" font-family="Georgia, serif" font-size="92">Botanica</text>
+    <text x="90" y="1380" fill="#E7D7B1" font-family="Arial, sans-serif" font-size="28" letter-spacing="6">SKINCARE IDENTITY</text>
+  
+</svg>

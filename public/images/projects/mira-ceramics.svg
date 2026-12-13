@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" fill="none">
+
+    <rect width="1200" height="1500" fill="#CDB7A3"/>
+    <rect x="220" y="260" width="760" height="980" fill="#F4EFE8"/>
+    <rect x="220" y="260" width="760" height="140" fill="#8C6A55"/>
+    <circle cx="600" cy="760" r="180" fill="#CDB7A3"/>
+    <circle cx="600" cy="760" r="90" fill="#F4EFE8"/>
+    <text x="270" y="350" fill="#F4EFE8" font-family="Georgia, serif" font-size="42">MIRA</text>
+    <text x="300" y="1180" fill="#8C6A55" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">HAND THROWN</text>
+  
+</svg>

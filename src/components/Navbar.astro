@@ -1,0 +1,87 @@
+---
+import type { SiteView } from '../lib/types';
+
+interface Props {
+  settings: SiteView;
+}
+
+const { settings } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="glass-nav sticky top-0 z-50">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+    <a href="/" class="font-display text-lg tracking-tight text-ink" data-magnetic>
+      {settings.designerName.split(' ')[0]}
+      <span class="text-accent">.</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={['text-sm transition-colors', isActive(link.href) ? 'text-accent' : 'text-muted hover:text-ink']}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden items-center gap-2 rounded-full border border-white/8 bg-elevated/80 px-3 py-1.5 text-xs text-muted sm:flex">
+        <span class:list={['status-dot', !settings.availableForWork && 'is-off']}></span>
+        {settings.availableForWork ? 'Available for Work' : 'Currently booked'}
+      </div>
+      <button
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/8 md:hidden"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        data-drawer-open
+      >
+        <span class="sr-only">Open menu</span>
+        <span class="flex flex-col gap-1.5">
+          <span class="block h-px w-4 bg-ink"></span>
+          <span class="block h-px w-4 bg-ink"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer md:hidden" data-drawer>
+  <div class="drawer__backdrop" data-drawer-backdrop></div>
+  <div class="drawer__panel" role="dialog" aria-label="Mobile navigation">
+    <div class="mb-8 flex items-center justify-between">
+      <span class="font-display text-lg">Menu</span>
+      <button type="button" class="text-sm text-muted" data-drawer-close>Close</button>
+    </div>
+    <nav class="flex flex-col gap-5" aria-label="Mobile">
+      {
+        links.map((link) => (
+          <a href={link.href} class:list={['font-display text-3xl', isActive(link.href) ? 'text-accent' : 'text-ink']}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mt-10 flex items-center gap-2 text-sm text-muted">
+      <span class:list={['status-dot', !settings.availableForWork && 'is-off']}></span>
+      {settings.availableForWork ? 'Available for Work' : 'Currently booked'}
+    </div>
+  </div>
+</div>

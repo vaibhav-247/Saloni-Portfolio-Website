@@ -1,0 +1,27 @@
+---
+import type { ProjectView } from '../lib/types';
+
+interface Props {
+  project: ProjectView;
+}
+
+const { project } = Astro.props;
+---
+
+<a
+  href={`/projects/${project.slug}`}
+  class="project-card reveal"
+  data-tilt
+  data-category={project.category}
+>
+  <div class="project-card__media">
+    <img src={project.coverUrl} alt={project.title} loading="lazy" />
+  </div>
+  <div class="project-card__meta">
+    <div>
+      <h3 class="font-display text-xl text-ink">{project.title}</h3>
+      <p class="mt-1 text-sm text-muted">{project.category}</p>
+    </div>
+    <span class="text-sm text-muted">{project.year}</span>
+  </div>
+</a>

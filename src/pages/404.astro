@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../lib/content';
+
+const settings = await getSiteSettings();
+---
+
+<BaseLayout title="Page not found" settings={settings}>
+  <section class="mx-auto max-w-3xl px-5 py-28 text-center md:px-8">
+    <p class="text-sm uppercase tracking-[0.18em] text-accent">404</p>
+    <h1 class="font-display mt-4 text-5xl">This page is not here.</h1>
+    <p class="mt-4 text-muted">The link may have moved, or the project is no longer published.</p>
+    <a href="/" class="btn btn-primary mt-8" data-magnetic>Back home</a>
+  </section>
+</BaseLayout>

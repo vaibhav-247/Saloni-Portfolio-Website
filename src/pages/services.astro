@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getServices, getSiteSettings } from '../lib/content';
+
+const settings = await getSiteSettings();
+const services = await getServices();
+const steps = [
+  { title: 'Discovery', text: 'We clarify the audience, the problem, and the visual territory before any marks are drawn.' },
+  { title: 'Concept & Craft', text: 'Directions are explored, refined, and built into a system that can live across real applications.' },
+  { title: 'Final Delivery', text: 'You receive production-ready files, guidelines, and a clear handoff for launch or print.' },
+];
+---
+
+<BaseLayout title="Services" description="Graphic design services offered by Saloni Muttha." settings={settings}>
+  <section class="mx-auto max-w-7xl px-5 py-16 md:px-8">
+    <p class="reveal text-sm uppercase tracking-[0.18em] text-accent">Offerings</p>
+    <h1 class="reveal font-display mt-3 text-5xl md:text-6xl">Services</h1>
+    <p class="reveal mt-4 max-w-2xl text-muted">
+      Focused design engagements for brands that need identity, packaging, print, and campaign systems.
+    </p>
+
+    <div class="mt-10 space-y-4" data-accordion>
+      {
+        services.map((service) => (
+          <article class="accordion-item reveal">
+            <button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left md:px-7">
+              <span>
+                <span class="block text-sm text-accent">0{service.order}</span>
+                <span class="font-display mt-1 block text-2xl">{service.title}</span>
+              </span>
+              <span class="text-muted">{service.turnaroundTime || 'Scoped'}</span>
+            </button>
+            <div class="accordion-panel">
+              <div>
+                <div class="border-t border-white/8 px-5 py-5 md:px-7">
+                  <p class="max-w-3xl leading-7 text-muted">{service.shortDescription}</p>
+                  <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+                    {service.deliverables.map((item) => (
+                      <li class="flex items-center gap-2 text-sm text-ink">
+                        <span class="text-accent">✓</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-10 md:px-8">
+    <h2 class="reveal font-display text-3xl">Creative process</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <article class="reveal rounded-[22px] border border-white/8 bg-elevated p-6">
+            <p class="text-sm text-accent">0{index + 1}</p>
+            <h3 class="font-display mt-3 text-2xl">{step.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-muted">{step.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

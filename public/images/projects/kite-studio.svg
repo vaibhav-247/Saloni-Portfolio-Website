@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" fill="none">
+
+    <rect width="1200" height="1500" fill="#D7DCE3"/>
+    <rect x="70" y="70" width="1060" height="1360" fill="#F7F8FA"/>
+    <rect x="70" y="70" width="1060" height="90" fill="#12151A"/>
+    <circle cx="120" cy="115" r="10" fill="#C8F542"/>
+    <text x="150" y="126" fill="#F4F4F6" font-family="Arial, sans-serif" font-size="24">KITE STUDIO</text>
+    <text x="130" y="320" fill="#12151A" font-family="Arial, sans-serif" font-size="78" font-weight="700">Selected</text>
+    <text x="130" y="410" fill="#12151A" font-family="Arial, sans-serif" font-size="78" font-weight="700">work, 2025</text>
+    <rect x="130" y="500" width="440" height="360" fill="#12151A"/>
+    <rect x="610" y="500" width="420" height="170" fill="#C8F542"/>
+    <rect x="610" y="690" width="420" height="170" fill="#8B7CFF"/>
+    <rect x="130" y="900" width="900" height="18" fill="#12151A"/>
+    <rect x="130" y="950" width="700" height="18" fill="#9AA3AF"/>
+  
+</svg>

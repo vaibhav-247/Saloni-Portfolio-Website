@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../lib/content';
+
+const settings = await getSiteSettings();
+---
+
+<BaseLayout title="About" description={settings.shortBio} settings={settings}>
+  <section class="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:px-8">
+    <div class="reveal overflow-hidden rounded-[28px] border border-white/8 bg-elevated">
+      <img src={settings.profilePhotoUrl} alt={settings.designerName} class="h-full w-full object-cover" />
+    </div>
+    <div>
+      <p class="reveal text-sm uppercase tracking-[0.18em] text-accent">About</p>
+      <h1 class="reveal font-display mt-3 text-5xl">{settings.designerName}</h1>
+      <p class="reveal mt-3 text-muted">{settings.roleHeadline}</p>
+      <div class="prose-dark reveal mt-6" set:html={settings.detailedAboutHtml} />
+      {
+        settings.resumeUrl && (
+          <a href={settings.resumeUrl} class="btn btn-primary mt-8" download data-magnetic>
+            Download resume
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-8 md:px-8">
+    <h2 class="reveal font-display text-3xl">Experience</h2>
+    <ol class="mt-8 space-y-4">
+      {
+        settings.experienceHighlights.map((item) => (
+          <li class="reveal grid gap-2 rounded-[20px] border border-white/8 bg-elevated px-5 py-5 md:grid-cols-[180px_1fr_1fr] md:items-center">
+            <span class="text-sm text-accent">{item.period}</span>
+            <span class="font-display text-xl">{item.role}</span>
+            <span class="text-muted">{item.company}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-12 md:px-8">
+    <h2 class="reveal font-display text-3xl">Tools & skills</h2>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {settings.toolsAndSkills.map((skill) => <span class="skill-tag reveal">{skill}</span>)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" fill="none">
+
+    <rect width="1600" height="1100" fill="#C8F542"/>
+    <text x="100" y="280" fill="#111214" font-family="Arial, sans-serif" font-size="120" font-weight="700">TRAIN</text>
+    <text x="100" y="430" fill="#111214" font-family="Arial, sans-serif" font-size="120" font-weight="700">LOUDER</text>
+    <rect x="100" y="560" width="280" height="18" fill="#111214"/>
+  
+</svg>

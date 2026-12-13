@@ -1,0 +1,50 @@
+---
+import type { SiteView } from '../lib/types';
+
+interface Props {
+  settings: SiteView;
+}
+
+const { settings } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-white/8">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
+    <div>
+      <p class="font-display text-2xl">{settings.designerName}</p>
+      <p class="mt-2 text-muted">{settings.roleHeadline}</p>
+      <p class="mt-4 max-w-sm text-sm leading-6 text-muted">{settings.shortBio}</p>
+    </div>
+    <div>
+      <p class="text-sm uppercase tracking-[0.18em] text-muted">Navigate</p>
+      <div class="mt-4 flex flex-col gap-2 text-ink">
+        <a href="/" class="hover:text-accent">Home</a>
+        <a href="/work" class="hover:text-accent">Work</a>
+        <a href="/about" class="hover:text-accent">About</a>
+        <a href="/services" class="hover:text-accent">Services</a>
+        <a href="/contact" class="hover:text-accent">Contact</a>
+      </div>
+    </div>
+    <div>
+      <p class="text-sm uppercase tracking-[0.18em] text-muted">Connect</p>
+      <a href={`mailto:${settings.contactEmail}`} class="mt-4 block hover:text-accent">{settings.contactEmail}</a>
+      <p class="mt-2 text-muted">{settings.location}</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        {
+          settings.socialLinks.map((link) => (
+            <a href={link.url} target="_blank" rel="noreferrer" class="text-sm text-muted hover:text-accent">
+              {link.platform}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/8">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 text-sm text-muted md:px-8">
+      <p>© {year} {settings.designerName}</p>
+      <p>Graphic design portfolio</p>
+    </div>
+  </div>
+</footer>

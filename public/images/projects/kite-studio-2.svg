@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" fill="none">
+
+    <rect width="1600" height="1100" fill="#12151A"/>
+    <rect x="80" y="80" width="700" height="940" fill="#D7DCE3"/>
+    <rect x="840" y="80" width="680" height="450" fill="#C8F542"/>
+    <rect x="840" y="570" width="680" height="450" fill="#F7F8FA"/>
+    <text x="140" y="220" fill="#12151A" font-family="Arial, sans-serif" font-size="56">Index</text>
+  
+</svg>

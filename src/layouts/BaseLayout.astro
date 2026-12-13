@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import type { SiteView } from '../lib/types';
+
+interface Props {
+  title: string;
+  description?: string;
+  settings: SiteView;
+}
+
+const { title, description, settings } = Astro.props;
+const pageTitle = `${title} · ${settings.designerName}`;
+const pageDescription = description || settings.heroTagline;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={pageDescription} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <title>{pageTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-obsidian">
+      Skip to content
+    </a>
+    <div class="cursor-follower" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="site-shell">
+      <Navbar settings={settings} />
+      <main id="content">
+        <slot />
+      </main>
+      <Footer settings={settings} />
+    </div>
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script>
+      import '../scripts/interactions.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" fill="none">
+
+    <rect width="1200" height="1500" fill="#140E22"/>
+    <circle cx="300" cy="420" r="180" fill="#8B7CFF" opacity="0.9"/>
+    <circle cx="860" cy="620" r="240" fill="#C8F542" opacity="0.85"/>
+    <circle cx="520" cy="980" r="160" fill="#FF6B9A" opacity="0.8"/>
+    <text x="90" y="180" fill="#F4F4F6" font-family="Arial, sans-serif" font-size="32" letter-spacing="10">LUMEN FESTIVAL</text>
+    <text x="90" y="1320" fill="#F4F4F6" font-family="Arial, sans-serif" font-size="84" font-weight="700">NIGHT</text>
+    <text x="90" y="1410" fill="#C8F542" font-family="Arial, sans-serif" font-size="84" font-weight="700">LIGHTS</text>
+  
+</svg>

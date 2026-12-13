@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" fill="none">
+
+    <rect width="1000" height="1250" fill="#16161B"/>
+    <circle cx="500" cy="430" r="210" fill="#2A2A32"/>
+    <ellipse cx="500" cy="980" rx="300" ry="250" fill="#2A2A32"/>
+    <circle cx="500" cy="430" r="150" fill="#C8F542" opacity="0.18"/>
+    <text x="500" y="470" text-anchor="middle" fill="#F4F4F6" font-family="Georgia, serif" font-size="120">SM</text>
+    <text x="500" y="1180" text-anchor="middle" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="28" letter-spacing="6">SALONI MUTTHA</text>
+  
+</svg>
