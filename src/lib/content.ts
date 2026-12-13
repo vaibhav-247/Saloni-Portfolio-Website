@@ -18,39 +18,50 @@ function isConfigured() {
   return Boolean(projectId);
 }
 
+function text(value: unknown, fallback = '') {
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  return typeof value === 'string' && value.trim() ? value.trim() : fallback;
+}
+
 function slugOf(project: ProjectRecord) {
-  if (typeof project.slug === 'string') return project.slug;
-  return project.slug?.current || '';
+  if (!project || typeof project !== 'object') return '';
+  if (typeof project.slug === 'string') return project.slug.trim();
+  return text(project.slug?.current);
 }
 
 function galleryItem(source: SanityImage | string, title: string): GalleryItem {
   if (typeof source === 'string') {
     return { src: source, srcLarge: source, alt: title };
   }
+  if (!source || typeof source !== 'object') {
+    return { src: '/images/placeholder.svg', srcLarge: '/images/placeholder.svg', alt: title };
+  }
   return {
     src: imageUrl(source, 1400),
     srcLarge: imageUrl(source, 2200),
-    caption: source.caption,
-    alt: source.alt || source.caption || title,
+    caption: text(source.caption),
+    alt: text(source.alt) || text(source.caption) || title,
   };
 }
 
-function toProjectView(project: ProjectRecord): ProjectView {
-  const title = project.title;
+function toProjectView(project: ProjectRecord): ProjectView | null {
+  const title = text(project?.title);
+  const slug = slugOf(project);
+  if (!title || !slug) return null;
   const cover = project.coverImage;
-  const gallerySource = project.gallery?.length ? project.gallery : cover ? [cover] : [];
+  const gallerySource = Array.isArray(project.gallery) && project.gallery.length ? project.gallery : cover ? [cover] : [];
   return {
     title,
-    slug: slugOf(project),
+    slug,
     featured: Boolean(project.featured),
-    category: project.category || 'Brand Identity',
-    year: project.year || '',
-    client: project.client,
+    category: text(project.category, 'Brand Identity'),
+    year: text(project.year),
+    client: text(project.client),
     coverUrl: imageUrl(cover, 1400),
-    summary: project.summary || '',
-    gallery: gallerySource.map((item) => galleryItem(item, title)),
+    summary: text(project.summary),
+    gallery: gallerySource.filter(Boolean).map((item) => galleryItem(item, title)),
     caseStudyHtml: renderPortableText(project.caseStudy),
-    liveLink: project.liveLink,
+    liveLink: text(project.liveLink),
   };
 }
 
@@ -61,35 +72,64 @@ function resumeUrl(settings: SiteSettings) {
 }
 
 function experienceList(settings: SiteSettings) {
-  const items = (settings.experienceHighlights || []).filter((item) => item?.role || item?.company || item?.period);
+  const items = (Array.isArray(settings.experienceHighlights) ? settings.experienceHighlights : []).flatMap((item) => {
+    const role = text(item?.role);
+    const company = text(item?.company);
+    const period = text(item?.period);
+    if (!role && !company && !period) return [];
+    return [{ role, company, period }];
+  });
   return items.length ? items : fallbackSettings.experienceHighlights;
 }
 
+function skillList(settings: SiteSettings) {
+  const skills = (Array.isArray(settings.toolsAndSkills) ? settings.toolsAndSkills : []).filter(
+    (skill) => typeof skill === 'string' && skill.trim(),
+  );
+  return skills.length ? skills.map((skill) => skill.trim()) : fallbackSettings.toolsAndSkills;
+}
+
+function socialList(settings: SiteSettings) {
+  const links = (Array.isArray(settings.socialLinks) ? settings.socialLinks : []).flatMap((link) => {
+    const platform = text(link?.platform);
+    const url = text(link?.url);
+    if (!platform || !url) return [];
+    return [{ platform, url }];
+  });
+  return links.length ? links : fallbackSettings.socialLinks;
+}
+
 function toSiteView(settings: SiteSettings): SiteView {
+  const aboutHtml = renderPortableText(settings.detailedAbout);
   return {
-    designerName: settings.designerName || fallbackSettings.designerName,
-    roleHeadline: settings.roleHeadline || fallbackSettings.roleHeadline,
-    heroTagline: settings.heroTagline || fallbackSettings.heroTagline,
-    availableForWork: settings.availableForWork ?? true,
+    designerName: text(settings.designerName, fallbackSettings.designerName),
+    roleHeadline: text(settings.roleHeadline, fallbackSettings.roleHeadline),
+    heroTagline: text(settings.heroTagline, fallbackSettings.heroTagline),
+    availableForWork: typeof settings.availableForWork === 'boolean' ? settings.availableForWork : true,
     profilePhotoUrl: imageUrl(settings.profilePhoto || fallbackSettings.profilePhoto, 1200),
-    shortBio: settings.shortBio || fallbackSettings.shortBio,
-    detailedAboutHtml: renderPortableText(settings.detailedAbout || fallbackSettings.detailedAbout),
+    shortBio: text(settings.shortBio, fallbackSettings.shortBio),
+    detailedAboutHtml: aboutHtml || renderPortableText(fallbackSettings.detailedAbout),
     experienceHighlights: experienceList(settings),
-    toolsAndSkills: settings.toolsAndSkills?.length ? settings.toolsAndSkills : fallbackSettings.toolsAndSkills,
+    toolsAndSkills: skillList(settings),
     resumeUrl: resumeUrl(settings) || resumeUrl(fallbackSettings),
-    contactEmail: settings.contactEmail || fallbackSettings.contactEmail,
-    location: settings.location || fallbackSettings.location,
-    socialLinks: settings.socialLinks?.length ? settings.socialLinks : fallbackSettings.socialLinks,
+    contactEmail: text(settings.contactEmail, fallbackSettings.contactEmail),
+    location: text(settings.location, fallbackSettings.location),
+    socialLinks: socialList(settings),
   };
 }
 
-function toServiceView(service: ServiceRecord, index: number): ServiceView {
+function toServiceView(service: ServiceRecord, index: number): ServiceView | null {
+  const title = text(service?.title);
+  if (!title) return null;
+  const deliverables = (Array.isArray(service.deliverables) ? service.deliverables : []).filter(
+    (item) => typeof item === 'string' && item.trim(),
+  );
   return {
-    order: service.order ?? index + 1,
-    title: service.title,
-    shortDescription: service.shortDescription || '',
-    deliverables: service.deliverables || [],
-    turnaroundTime: service.turnaroundTime,
+    order: typeof service.order === 'number' ? service.order : index + 1,
+    title,
+    shortDescription: text(service.shortDescription),
+    deliverables,
+    turnaroundTime: text(service.turnaroundTime),
   };
 }
 
@@ -119,7 +159,7 @@ export async function getSiteSettings(): Promise<SiteView> {
 }
 
 export async function getProjects(): Promise<ProjectView[]> {
-  if (!isConfigured()) return fallbackProjects.map(toProjectView);
+  if (!isConfigured()) return fallbackProjects.flatMap((project) => toProjectView(project) || []);
   try {
     const data = await sanityClient.fetch<ProjectRecord[]>(`*[_type == "project" && defined(slug.current)] | order(year desc, title asc) {
       _id,
@@ -135,10 +175,18 @@ export async function getProjects(): Promise<ProjectView[]> {
       caseStudy,
       liveLink
     }`);
-    if (!data?.length) return fallbackProjects.map(toProjectView);
-    return data.map(toProjectView);
+    if (!Array.isArray(data) || !data.length) return fallbackProjects.flatMap((project) => toProjectView(project) || []);
+    const projects = data.flatMap((project) => {
+      try {
+        const view = toProjectView(project);
+        return view ? [view] : [];
+      } catch {
+        return [];
+      }
+    });
+    return projects.length ? projects : fallbackProjects.flatMap((project) => toProjectView(project) || []);
   } catch {
-    return fallbackProjects.map(toProjectView);
+    return fallbackProjects.flatMap((project) => toProjectView(project) || []);
   }
 }
 
@@ -162,7 +210,7 @@ export async function getNextProject(slug: string): Promise<ProjectView | undefi
 }
 
 export async function getServices(): Promise<ServiceView[]> {
-  if (!isConfigured()) return fallbackServices.map(toServiceView);
+  if (!isConfigured()) return fallbackServices.flatMap((service, index) => toServiceView(service, index) || []);
   try {
     const data = await sanityClient.fetch<ServiceRecord[]>(
       `*[_type == "service"] | order(order asc, title asc) {
@@ -173,10 +221,18 @@ export async function getServices(): Promise<ServiceView[]> {
         turnaroundTime
       }`,
     );
-    if (!data?.length) return fallbackServices.map(toServiceView);
-    return data.map(toServiceView);
+    if (!Array.isArray(data) || !data.length) return fallbackServices.flatMap((service, index) => toServiceView(service, index) || []);
+    const services = data.flatMap((service, index) => {
+      try {
+        const view = toServiceView(service, index);
+        return view ? [view] : [];
+      } catch {
+        return [];
+      }
+    });
+    return services.length ? services : fallbackServices.flatMap((service, index) => toServiceView(service, index) || []);
   } catch {
-    return fallbackServices.map(toServiceView);
+    return fallbackServices.flatMap((service, index) => toServiceView(service, index) || []);
   }
 }
 

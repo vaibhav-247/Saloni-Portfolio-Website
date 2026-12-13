@@ -6,7 +6,7 @@ const settings = await getSiteSettings();
 const featured = await getFeaturedProjects();
 const services = await getServices();
 const lead = featured[0];
-const skills = settings.toolsAndSkills;
+const skills = (settings.toolsAndSkills || []).filter((skill) => typeof skill === 'string' && skill.trim());
 const software = ['Adobe Illustrator', 'Photoshop', 'InDesign', 'Figma', 'After Effects'];
 const tools = skills.filter((skill) => software.includes(skill));
 const craft = skills.filter((skill) => !software.includes(skill));
@@ -14,12 +14,14 @@ const startYear = 2023;
 const nowYear = new Date().getFullYear();
 const studioDays = Math.max(1, Math.round((Date.now() - new Date(startYear, 0, 1).getTime()) / 86_400_000));
 const studioDaysLabel = new Intl.NumberFormat('en-US').format(studioDays);
-const city = settings.location.split(',')[0]?.trim() || settings.location;
-const shots = lead ? (lead.gallery.length ? lead.gallery.map((item) => item.src) : [lead.coverUrl]).slice(0, 3) : [];
+const city = (settings.location || '').split(',')[0]?.trim() || settings.location || '';
+const shots = lead
+  ? (lead.gallery?.length ? lead.gallery.map((item) => item?.src).filter(Boolean) : [lead.coverUrl]).slice(0, 3)
+  : [];
 while (shots.length > 0 && shots.length < 3) shots.push(shots[0]);
 const reel = featured.length ? [...featured, ...featured] : [];
-const experience = settings.experienceHighlights.flatMap((item) => {
-  const period = item.period || '';
+const experience = (settings.experienceHighlights || []).flatMap((item) => {
+  const period = typeof item?.period === 'string' ? item.period : '';
   if (!period) return [item];
   const years = (period.match(/\d{4}/g) || []).map(Number);
   const ongoing = /present|now/i.test(period);
