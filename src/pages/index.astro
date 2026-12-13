@@ -20,6 +20,9 @@ const shots = lead
   : [];
 while (shots.length > 0 && shots.length < 3) shots.push(shots[0]);
 const reel = featured.length ? [...featured, ...featured] : [];
+const focusLine = craft.length
+  ? `Working across ${craft.length === 1 ? craft[0] : `${craft.slice(0, -1).join(', ')} and ${craft.at(-1)}`}.`
+  : '';
 const experience = (settings.experienceHighlights || []).flatMap((item) => {
   const period = typeof item?.period === 'string' ? item.period : '';
   if (!period) return [item];
@@ -178,6 +181,20 @@ const experience = (settings.experienceHighlights || []).flatMap((item) => {
               ))
             }
           </ol>
+          <div class="dash-now">
+            <p class="eyebrow">Currently</p>
+            {focusLine && <p class="dash-now__line">{focusLine}</p>}
+            <div class="dash-now__facts">
+              <p>
+                <strong>{city}</strong>
+                <span>Studio</span>
+              </p>
+              <p>
+                <strong>{settings.availableForWork ? 'Open' : 'Booked'}</strong>
+                <span>{settings.availableForWork ? 'For new work' : 'For later'}</span>
+              </p>
+            </div>
+          </div>
         </article>
       </div>
 

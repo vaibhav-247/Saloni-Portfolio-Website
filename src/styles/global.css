@@ -592,6 +592,58 @@ img {
   margin-top: 1.25rem;
 }
 
+.dash-now {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  padding: 1.15rem 1rem 1rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(139, 124, 255, 0.16), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(200, 245, 66, 0.12), transparent 46%),
+    #0e0e12;
+}
+
+.dash-now__line {
+  max-width: 28ch;
+  color: #d4d4dc;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.dash-now__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.dash-now__facts p {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(10, 10, 12, 0.72);
+  padding: 0.8rem 0.85rem;
+}
+
+.dash-now__facts strong {
+  display: block;
+  font-family: Syne, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.dash-now__facts span {
+  display: block;
+  margin-top: 0.3rem;
+  color: #9ca3af;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .dash-resume {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
